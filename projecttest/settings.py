@@ -33,18 +33,18 @@ MAILERS = {
 
 ALLOWED_HOSTS = [
     
-    "https://backendsmart-6puo.onrender.com",
+    "backendsmart-6puo.onrender.com",
     
 ]
 
 # This is the missing setting causing your Network Error:
 CORS_ALLOWED_ORIGINS = [
-    "https://backendsmart-6puo.onrender.com",
+    "backendsmart-6puo.onrender.com",
    
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://backendsmart-6puo.onrender.com",
+    "backendsmart-6puo.onrender.com",
     
 ]
 
