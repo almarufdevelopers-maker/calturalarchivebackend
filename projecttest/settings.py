@@ -1,6 +1,7 @@
 from pathlib import Path
 from dotenv import load_dotenv
 import os
+import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -88,12 +89,17 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'projecttest.wsgi.application'
 
-# Database
+# Database — PostgreSQL on Render
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.parse(
+        os.getenv(
+            "DATABASE_URL",
+            "postgresql://smartwebdb_user:oUSl2kZpRmesFVNHSnnkuyplUOMmxJvr@dpg-dcftmsfb9u1s73cubmkg-a.singapore-postgres.render.com/smartwebdb"
+        ),
+        conn_max_age=600,
+        conn_health_checks=True,
+        ssl_require=True,
+    )
 }
 
 # Password validation
