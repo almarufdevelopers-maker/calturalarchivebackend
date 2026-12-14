@@ -40,15 +40,13 @@ ALLOWED_HOSTS = [
 
 # This is the missing setting causing your Network Error:
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
+    "https://backendsmart-6puo.onrender.com",
+    "https://backendsmart-6puo.onrender.com",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://jamiaadmin.onrender.com",
-    "https://jamiaadmin.myquranapp.top",  
-    "http://127.0.0.1:8000",
-    "http://localhost:5173",
+    "https://backendsmart-6puo.onrender.com",
+    
 ]
 
 
