@@ -32,16 +32,15 @@ MAILERS = {
 
 
 ALLOWED_HOSTS = [
-    "127.0.0.1",
-    "localhost",
-    "jamiaadmin.onrender.com",
-    "jamiaadmin.myquranapp.top",
+    
+    "https://backendsmart-6puo.onrender.com",
+    
 ]
 
 # This is the missing setting causing your Network Error:
 CORS_ALLOWED_ORIGINS = [
     "https://backendsmart-6puo.onrender.com",
-    "https://backendsmart-6puo.onrender.com",
+   
 ]
 
 CSRF_TRUSTED_ORIGINS = [
