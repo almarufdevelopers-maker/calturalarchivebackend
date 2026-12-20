@@ -27,21 +27,32 @@ if not SECRET_KEY:
     else:
         raise RuntimeError("SECRET_KEY environment variable is required when DEBUG is False.")
 
-ALLOWED_HOSTS = ["backendsmart-6puo.onrender.com", "127.0.0.1", "localhost"] + env_list("EXTRA_ALLOWED_HOSTS")
+# Render sets RENDER_EXTERNAL_HOSTNAME automatically, so the live hostname is always allowed
+RENDER_HOST = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+
+ALLOWED_HOSTS = [
+    "calturalarchivebackend.onrender.com",
+    "127.0.0.1",
+    "localhost",
+] + env_list("EXTRA_ALLOWED_HOSTS")
+if RENDER_HOST:
+    ALLOWED_HOSTS.append(RENDER_HOST)
 
 # Frontend origins (set FRONTEND_ORIGINS in Render, e.g. https://my-archive.vercel.app)
-# CORS & CSRF require the full scheme (https://)
+# CORS & CSRF require the full scheme (https://) and no trailing slash
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ] + env_list("FRONTEND_ORIGINS")
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://backendsmart-6puo.onrender.com",
+    "https://calturalarchivebackend.onrender.com",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://127.0.0.1:8000",
 ] + env_list("FRONTEND_ORIGINS")
+if RENDER_HOST:
+    CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_HOST}")
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
@@ -113,7 +124,7 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticatedOrReadOnly",
     ],
-    # Pagination (drives the "Load more" button on the frontend)
+    # Pagination (drives the "Show more records" button on the frontend)
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 12,
     # Basic protection for a public API
@@ -206,7 +217,7 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 # ──────────────────────────────────────────────
-# M-Pesa settings (unchanged)
+# M-Pesa settings
 # ──────────────────────────────────────────────
 MPESA_ENV = os.getenv("MPESA_ENV", "sandbox")
 MPESA_CONSUMER_KEY = os.getenv("MPESA_CONSUMER_KEY")
@@ -214,6 +225,6 @@ MPESA_CONSUMER_SECRET = os.getenv("MPESA_CONSUMER_SECRET")
 MPESA_PASSKEY = os.getenv("MPESA_PASSKEY")
 MPESA_CALLBACK_URL = os.getenv(
     "MPESA_CALLBACK_URL",
-    "https://backendsmart-6puo.onrender.com/p"
+    "https://calturalarchivebackend.onrender.com/p"
 )
 MPESA_SHORTCODE = os.getenv("MPESA_SHORTCODE", "174379")
