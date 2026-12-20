@@ -38,15 +38,26 @@ ALLOWED_HOSTS = [
 if RENDER_HOST:
     ALLOWED_HOSTS.append(RENDER_HOST)
 
-# Frontend origins (set FRONTEND_ORIGINS in Render, e.g. https://my-archive.vercel.app)
-# CORS & CSRF require the full scheme (https://) and no trailing slash
+# Frontend origins (CORS & CSRF require the full scheme and no trailing slash).
+# More origins can be added without code changes via the FRONTEND_ORIGINS env var
+# in Render (comma-separated), e.g. a custom domain later.
+FRONTEND_URL = "https://culturalarchive-8cvd0n9gk-almarufdevelopers.vercel.app"
+
 CORS_ALLOWED_ORIGINS = [
+    FRONTEND_URL,
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ] + env_list("FRONTEND_ORIGINS")
 
+# Vercel gives every deployment its own address (culturalarchive-<id>-almarufdevelopers.vercel.app),
+# so this pattern keeps the site working after each new deploy.
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://culturalarchive-[a-z0-9]+-almarufdevelopers\.vercel\.app$",
+]
+
 CSRF_TRUSTED_ORIGINS = [
     "https://calturalarchivebackend.onrender.com",
+    FRONTEND_URL,
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://127.0.0.1:8000",
