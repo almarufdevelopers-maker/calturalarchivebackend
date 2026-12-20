@@ -1,7 +1,8 @@
 from django.urls import path
-from .views import book , send
+from .views import ArchiveListView, ArchiveDetailView, BrowseView
 
 urlpatterns = [
-    path("send/" , send , name="send") , 
-    path("book/" , book , name="book")
+    path("archives/", ArchiveListView.as_view(), name="archive-list"),
+    path("archives/browse/", BrowseView.as_view(), name="archive-browse"),   # must come before <int:pk>
+    path("archives/<int:pk>/", ArchiveDetailView.as_view(), name="archive-detail"),
 ]
